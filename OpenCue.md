@@ -7,8 +7,8 @@ OpenCue 서버를 돌리기 위해서는 최소 6GB의 램이 필요하니 참�
 ### Cuebot
 
 ```
-dnf install postgresql-server postgresql-contrib
-postgresql-setup init
+dnf install -y postgresql-server postgresql-contrib
+postgresql-setup --initdb
 systemctl start postgresql
 systemctl enable postgresql
 su -c 'createuser -s cuebot' postgres
