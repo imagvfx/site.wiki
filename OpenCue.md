@@ -13,7 +13,7 @@ dnf install -y postgresql-server postgresql-contrib
 postgresql-setup --initdb
 systemctl start postgresql
 systemctl enable postgresql
-su -l -c 'createuser -s cuebot' postgres
+su -l -c 'createuser -s root' postgres
 createdb cuedb
 createuser cuebot --pwprompt
 psql -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO cuebot" cuedb
